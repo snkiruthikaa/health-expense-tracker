@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Expense</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Edit Expense</h2>
+
+        <form method="POST">
+            <input type="number" name="amount" value="{{ expense.amount }}" required>
+
+            <select name="category">
+                <option {% if expense.category == 'Medicine' %}selected{% endif %}>Medicine</option>
+                <option {% if expense.category == 'Consultation' %}selected{% endif %}>Consultation</option>
+                <option {% if expense.category == 'Hospital' %}selected{% endif %}>Hospital</option>
+            </select>
+
+            <button type="submit">Update</button>
+        </form>
+
+        <br>
+        <a href="/">
+            <button>⬅ Back</button>
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>
